@@ -317,14 +317,22 @@ SELECT * FROM pagamento;
 
 
 select
-      p.valor,
-      c.nome,
-      r.nome,
+      p.valor AS valor_pagamento,
+      c.nome AS nome_cliente,
+      r.nome AS nome_roupa
 
 from
-        cliente c
-        pagamento p
+        cliente c,
+        pagamento p,
         roupa r
+limit 4;
+
 inner join
-        roupa r ON r.id_roupa = c.fk
+      cliente c ON id_cliente = c.fk_pagamento;
+
+inner join
+      pagamento p ON id_pagamento = p.fk_roupa;
+
+inner join
+      roupa r ON id_roupa = r.fk_cliente;
         
