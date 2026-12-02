@@ -335,4 +335,19 @@ inner join
 
 inner join
       roupa r ON id_roupa = r.fk_cliente;
+
+
+
+select
+      v.nome_exibicao AS nome_vitrine,
+      l.nome AS nome_loja
+from
+      vitrine v
+inner join
+      loja l 
+ON l.id_loja = v.fk_loja
+
+where v.ativa = 'true'
+
+order by l.nome desc
         
